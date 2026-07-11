@@ -1,0 +1,186 @@
+:root{
+  --bg:#0d0f17;
+  --border:#2a2f42;
+  --text:#e6e8f0;
+  --muted:#8b91a8;
+  --purple:#b8a1ff;
+  --green:#7ee787;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+}
+
+::selection{background:var(--purple);color:var(--bg);}
+
+/* ---------- HEADER ---------- */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px 8vw;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  z-index:10;
+}
+
+.logo{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  color:var(--green);
+}
+.logo span{color:var(--muted);}
+
+nav{display:flex;gap:26px;}
+nav a{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;
+  color:var(--muted);
+  text-decoration:none;
+}
+nav a:hover{color:var(--text);}
+
+/* ---------- MAIN / SECTIONS ---------- */
+main{max-width:720px;margin:0 auto;padding:0 8vw;}
+
+section{
+  padding:70px 0;
+  border-bottom:1px solid var(--border);
+}
+#contact{border-bottom:none;}
+
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--purple);
+  font-size:.85rem;
+  margin-bottom:10px;
+}
+
+h1{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:800;
+  font-size:clamp(2.2rem,5vw,3rem);
+  margin-bottom:14px;
+}
+
+h2{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  font-size:1.6rem;
+  margin-bottom:20px;
+}
+
+.tagline{
+  color:var(--muted);
+  font-size:1.05rem;
+  max-width:500px;
+  line-height:1.7;
+}
+
+/* ---------- HOME ---------- */
+#home{padding-top:90px;}
+
+.cta-row{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;}
+.btn{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;
+  padding:11px 18px;
+  border-radius:6px;
+  text-decoration:none;
+  border:1px solid var(--border);
+  transition:.2s;
+}
+.btn.primary{background:var(--green);color:#0d0f17;border-color:var(--green);font-weight:700;}
+.btn.primary:hover{opacity:.85;}
+.btn.ghost{color:var(--text);}
+.btn.ghost:hover{border-color:var(--purple);color:var(--purple);}
+
+/* ---------- ABOUT ---------- */
+#about p{color:var(--muted);line-height:1.85;font-size:1rem;max-width:640px;}
+#about p + p{margin-top:16px;}
+
+/* ---------- SKILLS ---------- */
+.skill-row{
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+.skill-row:last-child{border-bottom:none;}
+.skill-row h3{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.9rem;
+  color:var(--purple);
+  margin-bottom:6px;
+}
+.skill-row p{color:var(--muted);font-size:.95rem;}
+
+/* ---------- PROJECTS ---------- */
+.project{
+  padding:22px 0;
+  border-bottom:1px solid var(--border);
+}
+.project:last-child{border-bottom:none;}
+
+.project h3{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.05rem;
+  color:var(--text);
+  margin-bottom:8px;
+}
+
+.project p{color:var(--muted);line-height:1.75;font-size:.95rem;}
+
+.project .stack{
+  margin-top:10px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;
+  color:var(--purple);
+}
+
+.project a.link{
+  display:inline-block;margin-top:10px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.8rem;color:var(--green);text-decoration:none;
+}
+.project a.link:hover{text-decoration:underline;}
+
+/* ---------- CONTACT ---------- */
+#contact p{margin-top:10px;}
+#contact a{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--text);
+  text-decoration:none;
+  font-size:.95rem;
+}
+#contact a:hover{color:var(--green);}
+
+footer{
+  text-align:center;
+  padding:26px 8vw;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.75rem;
+  color:var(--muted);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:640px){
+  header{flex-direction:column;gap:14px;padding:20px 6vw;}
+  nav{gap:16px;flex-wrap:wrap;justify-content:center;}
+  section{padding:50px 0;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+}
+
+a:focus-visible, .btn:focus-visible{
+  outline:2px solid var(--green);
+  outline-offset:2px;
+}
